@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../book.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年度全渠道经营可视化看板 · 家居品牌教学模拟</title>
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --bg:#F6F8FC;
+  --card:#FFFFFF;
+  --line:#E3E9F2;
+  --navy:#0B1F41;
+  --text:#233352;
+  --muted:#6B7A99;
+  --faint:#93A1B8;
+  --blue:#2563EB;
+  --indigo:#6366F1;
+  --sky:#0EA5E9;
+  --light-blue:#93C5FD;
+  --coral:#F97316;
+  --coral-soft:#FFF3E9;
+  --blue-soft:#EFF4FF;
+  --shadow:0 2px 12px rgba(16,42,86,.05),0 1px 3px rgba(16,42,86,.04);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);overflow-x:clip;}
+body{
+  font-family:var(--font);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 1;
+}
+.app{max-width:1472px;margin:0 auto;padding:20px 24px 24px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+/* ============ 顶部标题行 ============ */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;}
+.brand h1{font-size:26px;color:var(--navy);font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:11px;}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--sky));display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.brand .sub{font-size:12.5px;color:var(--muted);margin-top:6px;margin-left:41px;letter-spacing:.2px;}
+.brand .sub b{color:var(--blue);font-weight:600;}
+.top-right{display:flex;align-items:center;gap:14px;}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;box-shadow:var(--shadow);}
+.seg button{
+  border:0;background:transparent;padding:7px 13px;border-radius:9px;
+  font-size:13px;color:#5A6B87;cursor:pointer;font-family:var(--font);
+  transition:background .15s,color .15s;white-space:nowrap;flex:none;
+}
+.seg button:hover{color:var(--navy);}
+.seg button.active{background:var(--navy);color:#fff;font-weight:600;}
+.caliber{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer;position:relative;user-select:none;}
+.caliber .i{
+  width:18px;height:18px;border-radius:50%;border:1px solid #B9C5D8;color:#7E8DA6;
+  font-size:11px;font-family:var(--mono);display:inline-flex;align-items:center;justify-content:center;
+}
+.cal-pop{
+  display:none;position:absolute;top:30px;right:0;width:288px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 10px 30px rgba(11,31,65,.14);padding:13px 15px;z-index:30;
+  font-size:12px;color:var(--muted);line-height:1.8;
+}
+.caliber.open .cal-pop{display:block;}
+.cal-pop b{color:var(--navy);font-weight:600;}
+.cal-pop .close{display:block;text-align:right;color:var(--blue);font-size:11.5px;margin-top:6px;}
+
+/* ============ KPI 卡片 ============ */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:14px;}
+.kpi{padding:16px 20px 12px;display:flex;flex-direction:column;min-width:0;}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.kpi-label{font-size:14px;color:var(--muted);letter-spacing:.3px;white-space:nowrap;}
+.badge{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--blue-soft);color:#2D5BD0;white-space:nowrap;letter-spacing:.2px;}
+.badge.neutral{background:#F1F4F9;color:#64748B;}
+.badge.coral{background:var(--coral-soft);color:#DD5B0A;}
+/* 圆润无衬线等宽数字 */
+.kpi-num{
+  font-family:var(--font);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  font-size:38px;font-weight:650;color:var(--navy);line-height:1.08;letter-spacing:-.4px;white-space:nowrap;
+}
+.kpi-num .unit{font-size:12.5px;color:var(--faint);font-weight:400;margin-left:6px;letter-spacing:.2px;}
+.kpi-spark{margin-top:9px;}
+.kpi-spark svg{display:block;width:100%;height:38px;}
+
+/* ============ 中部 ============ */
+.mid-grid{display:grid;grid-template-columns:6fr 4fr;gap:16px;margin-bottom:14px;}
+.right-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+.chart-card{padding:16px 20px 10px;position:relative;min-width:0;}
+.card-title{font-size:15.5px;font-weight:650;color:var(--navy);display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.card-title .u{font-size:11px;color:var(--faint);font-weight:400;}
+.chart-card svg{display:block;width:100%;height:auto;margin-top:5px;}
+.tip{
+  position:absolute;pointer-events:none;background:rgba(11,31,65,.95);color:#fff;
+  border-radius:10px;padding:7px 11px;font-size:12px;line-height:1.6;display:none;
+  box-shadow:0 6px 20px rgba(11,31,65,.28);z-index:6;white-space:nowrap;
+}
+.tip b{font-family:var(--mono);font-weight:600;}
+
+/* 环图 */
+.donut-card{padding:15px 20px 14px;}
+.donut-body{display:flex;align-items:center;gap:14px;margin-top:8px;}
+.donut-ring{flex:none;width:148px;height:148px;}
+.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:11px;}
+.lg-row{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
+.lg-dot{width:9px;height:9px;border-radius:3px;flex:none;}
+.lg-name{color:var(--text);white-space:nowrap;}
+.lg-val{margin-left:auto;font-family:var(--mono);color:var(--navy);font-weight:600;font-size:13px;}
+.lg-pct{font-family:var(--mono);color:var(--muted);font-size:12px;width:48px;text-align:right;}
+.donut-center{text-anchor:middle;}
+.donut-center .v{font-family:var(--mono);font-size:15px;font-weight:650;fill:var(--navy);}
+.donut-center .t{font-size:9.5px;fill:var(--faint);}
+
+/* 退款率横条 */
+.bars-card{padding:15px 20px 17px;flex:1;}
+.scale-row{display:flex;justify-content:space-between;margin-top:11px;padding-left:74px;font-family:var(--mono);font-size:10.5px;color:var(--faint);}
+.bar-list{margin-top:8px;display:flex;flex-direction:column;gap:12px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-name{width:64px;font-size:13px;color:var(--text);flex:none;white-space:nowrap;}
+.bar-track{flex:1;position:relative;height:22px;background:#F4F7FC;border-radius:7px;min-width:0;}
+.bar-track::before,.bar-track::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#E6ECF5;}
+.bar-track::before{left:33.333%;}
+.bar-track::after{left:66.667%;}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .45s cubic-bezier(.22,.8,.32,1);}
+.bar-fill.hot{background:linear-gradient(90deg,#FB923C,var(--coral));box-shadow:0 0 0 3px rgba(249,115,22,.12);}
+.bar-fill.c1{background:linear-gradient(90deg,#3B82F6,var(--blue));}
+.bar-fill.c2{background:linear-gradient(90deg,#38BDF8,var(--sky));}
+.bar-val{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--navy);white-space:nowrap;}
+
+/* ============ 底部诊断 ============ */
+.diag-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.diag-h-title{font-size:16px;font-weight:700;color:var(--navy);}
+.diag-h-sub{font-size:11.5px;color:var(--faint);}
+.diag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.diag{padding:15px 18px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.diag-top{display:flex;align-items:center;gap:10px;}
+.diag-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;}
+.diag-ic.blue{background:var(--blue-soft);}
+.diag-ic.sky{background:#E8F7FE;}
+.diag-ic.coral{background:var(--coral-soft);}
+.diag-title{font-size:13.5px;font-weight:650;color:var(--navy);}
+.diag-concl{font-size:13px;color:var(--text);line-height:1.6;}
+.diag-concl strong{font-family:var(--mono);color:var(--navy);font-weight:650;}
+.diag-act{font-size:12.5px;color:var(--muted);line-height:1.65;border-top:1px dashed #E7EDF6;padding-top:9px;}
+
+/* ============ 自适应 ============ */
+@media (max-width:1280px){
+  .app{padding:18px 18px 22px;}
+  .kpi-num{font-size:33px;}
+  .seg button{padding:7px 10px;font-size:12.5px;}
+}
+@media (max-width:900px){
+  .app{padding:16px 14px 20px;}
+  .topbar{flex-direction:column;align-items:flex-start;}
+  .top-right{width:100%;justify-content:space-between;gap:10px;}
+  .seg{overflow-x:auto;max-width:100%;}
+  .kpi-grid{grid-template-columns:minmax(0,1fr);}
+  .mid-grid{grid-template-columns:minmax(0,1fr);}
+  .donut-body{flex-direction:column;}
+  .diag-grid{grid-template-columns:minmax(0,1fr);}
+  .kpi-num{font-size:34px;}
+  .bar-name{width:56px;}
+  .scale-row{padding-left:66px;}
+  .cal-pop{right:-4px;width:268px;}
+}
+/* 适配桌面展示与手机查看，原始 36 行和计算口径保持不变。 */
+:root{--faint:#667997;--muted:#566985;--line:#e1e7f2;--shadow:0 6px 20px #19376108,0 2px 3px #19376105}
+html,body{overflow-x:visible}
+.kpi-num,.lg-val,.bar-val,.diag-concl strong,.donut-center .v{font-family:var(--font);font-variant-numeric:tabular-nums}
+.kpi-label{font-weight:540;color:#435572}
+.badge{font-weight:500}.badge.coral{color:#ba4b09}.badge.neutral{color:#455977}
+.brand h1{letter-spacing:-.5px}
+.brand .sub{font-size:13px}
+.app{padding-top:27px;padding-bottom:28px}
+.topbar{margin-bottom:19px}
+.seg .active{background:var(--blue)!important}
+.seg button{font-weight:530}
+.cal-toggle,.cal-pop button{border:0;background:transparent;color:#536987;cursor:pointer;font:inherit;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.cal-pop button.close{margin-left:auto;font-size:13px;color:var(--blue);font-weight:600}
+.cal-pop{top:calc(100% + 12px);font-size:13px;line-height:1.9}
+.cal-toggle{min-height:36px}
+#mainChart [data-i]{cursor:crosshair}
+#mainChart [data-i]:focus-visible{stroke:var(--blue);stroke-width:1;outline:none}
+.kpi{padding:18px 21px 15px}
+.kpi-grid{margin-bottom:18px}
+.kpi-spark{margin-top:12px}.kpi-num{letter-spacing:-.8px}
+.kpi-spark svg{overflow:visible}.kpi-spark path{vector-effect:non-scaling-stroke}
+.mid-grid{margin-bottom:21px}
+.chart-card,.donut-card,.bars-card{padding:19px 22px 17px}
+.chart-card{display:flex;flex-direction:column}
+#mainChart{margin:auto 0}.chart-card svg{overflow:visible}
+.card-title,.diag-h-title{font-size:17px;letter-spacing:-.12px}
+.card-title .u,.diag-h-sub{font-size:12px}
+.donut-body{gap:26px;margin-top:6px}
+.donut-legend{gap:17px}
+.lg-row{font-size:14px;gap:12px}
+.lg-val{font-size:14px}
+.lg-pct{font-size:12px;width:53px}
+.scale-row,.bar-val{font-size:12.5px}
+.bar-name{font-size:13px}.bar-track{height:21px}
+.bar-fill::after{display:none}
+.diag-head{margin-bottom:12px}
+.diag{padding:17px 19px 17px;gap:9px}
+.diag-title{font-size:15px}
+.diag-concl{font-size:14px}.diag-concl strong{font-weight:660}.diag-act,.diag-concl{text-wrap:balance}
+.diag-act{font-size:13px;line-height:1.6;color:#4d607f}
+.diag-concl strong:last-child{color:var(--blue);font-size:16px}
+.diag:last-child .diag-concl strong:last-child{color:#c34d0b}
+@media(min-width:1101px) and (max-width:1288px){
+ .donut-body{gap:11px}.donut-ring{width:126px;height:126px}.lg-row{gap:6px}.lg-pct{width:48px}.lg-val,.lg-name{font-size:12.5px}
+ .kpi{padding:16px}.kpi-label{font-size:13.5px}.kpi-num{font-size:32px}
+ .card-title{font-size:16px}.chart-card,.donut-card,.bars-card{padding:16px}
+}
+@media(max-width:1100px){
+ .mid-grid{grid-template-columns:minmax(0,1fr)}.right-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi-num{font-size:31px}.donut-body{gap:12px;flex-direction:row}.donut-ring{width:119px;height:119px}
+ .lg-row{font-size:12px;gap:6px}.lg-val,.lg-pct{font-size:12px}
+ .card-title{font-size:16px}.card-title .u{font-size:11px}
+ .chart-card,.donut-card,.bars-card{padding:16px}
+ .brand .sub{font-size:12px}.brand h1{font-size:24px}
+ .diag{padding:14px}.diag-concl{font-size:13px}.diag-act{font-size:12px}
+}
+@media(max-width:900px){
+ .app{padding-top:16px}.topbar{gap:12px;margin-bottom:12px}
+ .seg{overflow-x:visible}.caliber{flex:none}
+ .kpi-grid,.mid-grid,.right-col{gap:12px;margin-bottom:12px}.right-col{margin-bottom:0}
+ .kpi{padding:13px 15px}.cal-pop{right:0}
+ .diagnosis{gap:9px}.donut-body{flex-direction:column}.donut-legend{width:100%;gap:9px}
+ .lg-row,.lg-val,.lg-pct{font-size:13px}.right-col{align-items:stretch}
+ .bars-card{display:flex;flex-direction:column}.bar-list{flex:1;justify-content:space-evenly}
+ .bar-name{width:68px}.scale-row{padding-left:78px}.diag-grid{gap:10px}.diag-act{font-size:13px}
+}
+@media(max-width:700px){
+ .right-col{grid-template-columns:minmax(0,1fr)}.chart-card,.donut-card,.bars-card{padding:15px 16px}
+ .brand h1{font-size:clamp(18px,5.65vw,24px);gap:8px}.brand .sub{font-size:clamp(10px,2.85vw,12px);letter-spacing:0;margin-left:0;margin-top:7px}
+ .brand .mark{width:25px;height:25px;border-radius:7px}
+ .top-right{gap:5px}.seg{flex:1;max-width:317px}.seg button{min-width:0;padding:7px 0;flex:1;font-size:12px}
+ .seg button:first-child{flex:1.22}.cal-toggle{font-size:12px;gap:4px}
+ .kpi-grid{gap:10px}.kpi{padding:14px 12px 10px;display:grid;grid-template-columns:minmax(0,1fr)}
+ .kpi-head{display:contents}.kpi-label{font-size:13px;grid-row:1}
+ .kpi-num{font-size:clamp(21px,6vw,32px);grid-row:2;letter-spacing:-.6px;margin:7px 0}
+ .kpi-num .unit{font-size:10.5px;margin-left:3px}
+ .badge{grid-row:3;width:fit-content;font-size:10px;letter-spacing:0;padding:3px 5px}
+ .kpi-spark{grid-row:4;margin-top:10px}.kpi-spark svg{height:26px}
+ .bar-name{width:67px}.scale-row{padding-left:77px}.bar-val{font-size:11.5px}
+ .lg-row{gap:9px}.diag-head{gap:4px 8px}.diag-h-sub{font-size:11px}.diag-h-title{font-size:16px}
+ .donut-body{flex-direction:row;gap:20px;margin:12px 0 0}.donut-ring{width:110px;height:110px}
+ .donut-legend{gap:13px}
+ .diag-concl,.diag-act{font-size:13.5px}.diag{gap:6px}.card{border-radius:17px}
+}
+@media(max-width:490px){.donut-body{flex-direction:column;gap:12px}.donut-ring{width:134px;height:134px}.diag-h-sub{display:none}.lg-row{gap:8px}.tip{font-size:11px;padding:6px 9px}.bar-val,.scale-row{font-size:11px}}
+@media(max-width:369px){
+ .app{padding:14px 10px 18px}.brand h1{font-size:18.5px}
+ .kpi-grid{gap:8px}.kpi{padding:12px 9px}.kpi-num{font-size:20px}
+ .badge{font-size:9.3px}.kpi-num .unit{font-size:9px}
+ .diag-head{gap:3px}.seg button{font-size:11.5px}.card-title{font-size:15px}
+ .brand .sub{letter-spacing:-.12px}.cal-toggle{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 顶部标题行 ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>
+        <span class="mark">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12.5L6 8.2L9 10.8L14 4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 4.5H14V8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        年度全渠道经营可视化看板
+      </h1>
+      <div class="sub"><b>家居品牌 · 教学模拟</b>　|　12 个月 · 3 个渠道 · 36 条月报</div>
+    </div>
+    <div class="top-right">
+      <div class="seg" id="seg" role="group" aria-label="统计范围">
+        <button data-r="year" class="active">全年</button>
+        <button data-r="1">Q1</button>
+        <button data-r="2">Q2</button>
+        <button data-r="3">Q3</button>
+        <button data-r="4">Q4</button>
+      </div>
+      <div class="caliber" id="caliber">
+        <button class="cal-toggle" type="button" aria-expanded="false" aria-controls="calPop"><span class="i" aria-hidden="true">i</span>数据口径</button>
+        <div class="cal-pop" id="calPop">
+          <b>净销售额</b>＝实付金额−退款金额<br>
+          <b>客单价</b>＝总实付÷支付订单数<br>
+          <b>退款率</b>＝总退款÷总实付<br>
+          未提供上年数据。季度对比中，pp 表示百分点。
+          <button type="button" class="close">点击收起</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ KPI 行 ============ -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- ============ 中部图表 ============ -->
+  <section class="mid-grid">
+    <div class="card chart-card" id="chartCard">
+      <div class="card-title">月度净销售额趋势 <span class="u">金额（元）</span></div>
+      <div id="mainChart"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <div class="right-col">
+      <div class="card donut-card">
+        <div class="card-title">渠道净销售额占比</div>
+        <div class="donut-body" id="donutBody"></div>
+      </div>
+      <div class="card bars-card">
+        <div class="card-title">渠道退款率对比 <span class="u">退款金额 ÷ 实付金额</span></div>
+        <div class="scale-row"><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+        <div class="bar-list" id="barList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 底部诊断 ============ -->
+  <div class="diag-head">
+    <span class="diag-h-title">AI 经营诊断与行动建议</span>
+    <span class="diag-h-sub"><span id="periodText">全年</span> · 依据所选月份汇总</span>
+  </div>
+  <section class="diag-grid" id="diagGrid"></section>
+
+</div>
+
+<script>
+/* ================================================================
+   内嵌原始数据（36 行，只读）：[月份, 渠道, 支付订单数, 实付金额, 退款金额]
+   ================================================================ */
+const RAW = [
+[1,'自营商城',948,237948,10698],[1,'内容电商',598,119002,10711],[1,'平台旗舰店',1235,218595,12614],
+[2,'自营商城',621,170154,7507],[2,'内容电商',440,76120,6449],[2,'平台旗舰店',743,143399,8955],
+[3,'自营商城',703,181374,5966],[3,'内容电商',515,83430,6867],[3,'平台旗舰店',1072,188672,13127],
+[4,'自营商城',849,230928,10648],[4,'内容电商',604,112948,10072],[4,'平台旗舰店',1103,195231,11210],
+[5,'自营商城',835,234635,9845],[5,'内容电商',618,101970,7866],[5,'平台旗舰店',1243,254815,16859],
+[6,'自营商城',1105,275145,9199],[6,'内容电商',843,161013,13365],[6,'平台旗舰店',1594,285326,19201],
+[7,'自营商城',803,203159,6539],[7,'内容电商',637,104468,8086],[7,'平台旗舰店',1106,191338,12306],
+[8,'自营商城',856,223416,7271],[8,'内容电商',748,148852,11600],[8,'平台旗舰店',1179,244053,17372],
+[9,'自营商城',1092,287196,11187],[9,'内容电商',941,176908,15355],[9,'平台旗舰店',1579,318958,22523],
+[10,'自营商城',864,222048,6821],[10,'内容电商',827,119915,16227],[10,'平台旗舰店',1191,203661,11647],
+[11,'自营商城',1664,422656,17990],[11,'内容电商',1408,249216,35740],[11,'平台旗舰店',1956,367728,23090],
+[12,'自营商城',1188,336204,10960],[12,'内容电商',1114,167100,23512],[12,'平台旗舰店',2026,382914,25275]
+];
+
+const CHANNELS = ['自营商城','平台旗舰店','内容电商'];
+const CH_COLOR = {'自营商城':'#2563EB','平台旗舰店':'#0EA5E9','内容电商':'#93C5FD'};
+const state = { range:'year' };
+let chartPts = [];
+
+/* ============ 工具函数 ============ */
+const fmt = v => Math.round(v).toLocaleString('en-US');
+const pct = (v,d=2) => (v*100).toFixed(d) + '%';
+function sumRows(rows){
+  const o=rows.reduce((s,r)=>s+r[2],0), p=rows.reduce((s,r)=>s+r[3],0), rf=rows.reduce((s,r)=>s+r[4],0);
+  return {orders:o,pay:p,ref:rf,net:p-rf,aov:p/o,rr:rf/p};
+}
+function monthsInRange(r){
+  if(r==='year') return Array.from({length:12},(_,i)=>i+1);
+  return [r*3-2,r*3-1,r*3];
+}
+/* 单调三次样条（Fritsch–Carlson）：保证不过冲、不制造假峰 */
+function monotonePath(pts){
+  const n=pts.length;
+  if(n===1) return 'M'+pts[0][0]+','+pts[0][1];
+  const dx=[],dy=[],sl=[];
+  for(let i=0;i<n-1;i++){
+    dx.push(pts[i+1][0]-pts[i][0]);dy.push(pts[i+1][1]-pts[i][1]);
+    sl.push(dx[i]===0?0:dy[i]/dx[i]);
+  }
+  const m=[];
+  m[0]=sl[0];m[n-1]=sl[n-2];
+  for(let i=1;i<n-1;i++){
+    m[i]= sl[i-1]*sl[i]<=0 ? 0 : (sl[i-1]+sl[i])/2;
+  }
+  for(let i=0;i<n-1;i++){
+    if(sl[i]===0){m[i]=0;m[i+1]=0;continue;}
+    const a=m[i]/sl[i],b=m[i+1]/sl[i],s=a*a+b*b;
+    if(s>9){const t=3/Math.sqrt(s);m[i]=t*a*sl[i];m[i+1]=t*b*sl[i];}
+  }
+  let d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  for(let i=0;i<n-1;i++){
+    const x=pts[i][0],y=pts[i][1],h=dx[i];
+    const c1x=x+h/3,c1y=y+m[i]*h/3;
+    const c2x=x+2*h/3,c2y=pts[i+1][1]-m[i+1]*h/3;
+    d+=' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+
+       ' '+pts[i+1][0].toFixed(1)+','+pts[i+1][1].toFixed(1);
+  }
+  return d;
+}
+/* 迷你曲线 */
+function sparkSVG(series,color,fill){
+  const w=300,h=38,p=3;
+  const min=Math.min(...series),max=Math.max(...series),span=(max-min)||1;
+  const pts=series.map((v,i)=>[p+i*(w-2*p)/(series.length-1), h-p-(v-min)/span*(h-2*p)]);
+  const line=monotonePath(pts);
+  let s='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">';
+  if(fill) s+='<path d="'+line+' L'+(w-p)+','+h+' L'+p+','+h+' Z" fill="'+fill+'"/>';
+  s+='<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round"/>';
+  s+='<circle cx="'+pts[pts.length-1][0].toFixed(1)+'" cy="'+pts[pts.length-1][1].toFixed(1)+'" r="2.5" fill="'+color+'"/></svg>';
+  return s;
+}
+/* 友好刻度 */
+function niceCeil(v){
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  const mm=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10;
+  return mm*mag;
+}
+/* 文本宽度估算（中文 12px，ASCII 7px） */
+function labelW(str){
+  return 18+[...str].reduce((s,ch)=>s+(ch.charCodeAt(0)>255?12:7),0);
+}
+
+/* ============ 计算当前筛选下的全部数据 ============ */
+function compute(){
+  const ms=monthsInRange(state.range);
+  const rows=RAW.filter(r=>ms.includes(r[0]));
+  const total=sumRows(rows);
+  const monthly=ms.map(m=>{
+    const t=sumRows(rows.filter(r=>r[0]===m));t.m=m;return t;
+  });
+  const channels=CHANNELS.map(c=>{
+    const t=sumRows(rows.filter(r=>r[1]===c));t.ch=c;return t;
+  });
+  const peak=monthly.reduce((a,b)=>b.net>a.net?b:a);
+  let cmp=null;
+  if(state.range==='year'){
+    const q4=sumRows(RAW.filter(r=>r[0]>=10));
+    const maxAov=monthly.reduce((a,b)=>b.aov>a.aov?b:a);
+    const maxChRR=channels.reduce((a,b)=>b.rr>a.rr?b:a);
+    cmp={peakShare:peak.net/total.net,q4Orders:q4.orders,totalOrders:total.orders,
+         maxAov:maxAov,maxAovM:maxAov.m,maxChRR:maxChRR};
+  }else if(state.range===1){
+    const y=sumRows(RAW);
+    cmp={netShare:total.net/y.net,ordShare:total.orders/y.orders,
+         aovDiff:total.aov-y.aov,rrDiff:total.rr-y.rr,base:'全年'};
+  }else{
+    const prevMs=monthsInRange(state.range-1);
+    const prev=sumRows(RAW.filter(r=>prevMs.includes(r[0])));
+    cmp={netRate:total.net/prev.net-1,ordRate:total.orders/prev.orders-1,
+         aovDiff:total.aov-prev.aov,rrDiff:total.rr-prev.rr,base:'Q'+(state.range-1)};
+  }
+  return {ms,rows,total,monthly,channels,peak,cmp};
+}
+
+/* ============ KPI 渲染 ============ */
+function renderKPI(d){
+  const t=d.total,c=d.cmp;
+  let badges;
+  if(state.range==='year'){
+    badges=[
+      {txt:d.peak.m+' 月占比 '+pct(c.peakShare),cls:''},
+      {txt:'Q4 订单占比 '+pct(c.q4Orders/c.totalOrders),cls:''},
+      {txt:c.maxAovM+' 月最高 '+c.maxAov.aov.toFixed(2)+' 元',cls:'neutral'},
+      {txt:c.maxChRR.ch+' '+pct(c.maxChRR.rr),cls:'coral'}
+    ];
+  }else if(state.range===1){
+    badges=[
+      {txt:'占全年 '+pct(c.netShare),cls:''},
+      {txt:'占全年 '+pct(c.ordShare),cls:''},
+      {txt:'较全年 '+c.aovDiff.toFixed(2)+' 元',cls:c.aovDiff>=0?'':'neutral'},
+      {txt:'较全年 '+(c.rrDiff*100).toFixed(2)+' pp',cls:c.rrDiff>0?'coral':'neutral'}
+    ];
+  }else{
+    badges=[
+      {txt:'环比 '+c.base+' '+(c.netRate*100>=0?'+':'')+(c.netRate*100).toFixed(1)+'%',cls:c.netRate>=0?'':'neutral'},
+      {txt:'环比 '+c.base+' '+(c.ordRate*100>=0?'+':'')+(c.ordRate*100).toFixed(1)+'%',cls:c.ordRate>=0?'':'neutral'},
+      {txt:'环比 '+c.base+' '+(c.aovDiff>=0?'+':'')+c.aovDiff.toFixed(2)+' 元',cls:c.aovDiff>=0?'':'neutral'},
+      {txt:'环比 '+c.base+' '+(c.rrDiff*100>=0?'+':'')+(c.rrDiff*100).toFixed(2)+' pp',cls:c.rrDiff>0?'coral':'neutral'}
+    ];
+  }
+  const cards=[
+    {label:state.range==='year'?'年度净销售额':'季度净销售额',num:fmt(t.net),unit:'元',
+     spark:sparkSVG(d.monthly.map(x=>x.net),'#2563EB','rgba(37,99,235,.10)')},
+    {label:'支付订单',num:fmt(t.orders),unit:'单',
+     spark:sparkSVG(d.monthly.map(x=>x.orders),'#0EA5E9','rgba(14,165,233,.10)')},
+    {label:'客单价',num:t.aov.toFixed(2),unit:'元',
+     spark:sparkSVG(d.monthly.map(x=>x.aov),'#6366F1','rgba(99,102,241,.10)')},
+    {label:'整体退款率',num:pct(t.rr),unit:'',
+     spark:sparkSVG(d.monthly.map(x=>x.rr),'#F97316','rgba(249,115,22,.10)')}
+  ];
+  document.getElementById('kpiGrid').innerHTML=cards.map((x,i)=>
+    '<div class="card kpi"><div class="kpi-head"><span class="kpi-label">'+x.label+'</span>'+
+    '<span class="badge '+badges[i].cls+'">'+badges[i].txt+'</span></div>'+
+    '<div class="kpi-num">'+x.num+'<span class="unit">'+x.unit+'</span></div>'+
+    '<div class="kpi-spark">'+x.spark+'</div></div>').join('');
+}
+
+/* ============ 主图：单调平滑面积折线 ============ */
+function renderMain(d){
+  const measured=document.getElementById('mainChart').clientWidth;
+  const compact=measured<590, narrow=measured<410;
+  const W=Math.max(230,measured),H=compact?Math.round(Math.min(295,Math.max(230,W*.66))):Math.max(322,Math.round(Math.min(368,W*.446)));
+  const L=compact?40:56,R=compact?17:22,T=compact?41:47,B=compact?29:31;
+  const fAx=compact?10.5:12,fTag=compact?11.5:13;
+  const pw=W-L-R,ph=H-T-B;
+  const ymax=Math.ceil(d.peak.net/200000)*200000;
+  const n=d.monthly.length;
+  const X=i=>L+i*pw/(n-1);
+  const Y=v=>T+ph-v/ymax*ph;
+  const pts=d.monthly.map((m,i)=>[X(i),Y(m.net)]);
+  chartPts=d.monthly.map((m,i)=>({x:X(i),y:Y(m.net),m:m}));
+  const line=monotonePath(pts);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="月度净销售额趋势图，可触碰或聚焦月份查看数据">';
+  s+='<defs><linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">'+
+     '<stop offset="0%" stop-color="#2563EB" stop-opacity=".24"/>'+
+     '<stop offset="100%" stop-color="#2563EB" stop-opacity=".02"/></linearGradient></defs>';
+  /* 网格与纵轴 */
+  const ticks=ymax/200000;
+  for(let i=0;i<=ticks;i++){
+    const v=ymax*i/ticks,y=Y(v);
+    s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#E8EDF6" stroke-width="1"/>';
+    s+='<text x="'+(L-9)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="'+fAx+'" fill="#687996" font-family="var(--mono)">'+(v?v/10000+'万':'0')+'</text>';
+  }
+  s+='<path d="'+line+' L'+(W-R)+','+(T+ph)+' L'+L+','+(T+ph)+' Z" fill="url(#areaG)"/>';
+  s+='<path d="'+line+'" fill="none" stroke="#2563EB" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>';
+  d.monthly.forEach((m,i)=>{
+    if(narrow&&n>4&&i%2===1&&i!==n-1)return;
+    if(narrow&&n>4&&i===n-2)return;
+    s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="'+fAx+'" fill="#687996" font-family="var(--mono)">'+m.m+'月</text>';
+  });
+  /* 数据点 + 悬停热区 */
+  const pi=d.monthly.findIndex(m=>m.m===d.peak.m);
+  pts.forEach((p,i)=>{
+    if(i===pi){
+      s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="11" fill="#F97316" opacity=".15"/>';
+      s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="#fff" stroke="#F97316" stroke-width="2.5"/>';
+    }else{
+      s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.6" fill="#fff" stroke="#2563EB" stroke-width="1.8"/>';
+    }
+    s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+Math.min(18,pw/(n-1)*.49)+'" tabindex="0" role="button" aria-label="'+d.monthly[i].m+'月，净销售额'+fmt(d.monthly[i].net)+'元" fill="transparent" data-i="'+i+'"/>';
+  });
+  /* 峰值常显浮签：“M 月峰值 x 元”，智能避让 */
+  const label=d.peak.m+' 月峰值 '+fmt(d.peak.net)+' 元';
+  const lw=compact?140:162,lh=compact?24:27;
+  const px=pts[pi][0],py=pts[pi][1];
+  const lx=Math.max(L+3,Math.min(W-lw-2,px>W*.72?px-lw+8:px<.30*W?px+8:px-lw/2));
+  const ly=Math.max(2,py-lh-13);
+  s+='<rect x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" width="'+lw+'" height="'+lh+'" rx="8" fill="#FFF4EB" stroke="#F97316" stroke-opacity=".36"/>';
+  s+='<text x="'+(lx+lw/2).toFixed(1)+'" y="'+(ly+lh*.5+fTag*.345).toFixed(1)+'" text-anchor="middle" font-size="'+fTag+'" fill="#C34D0B" font-weight="650">'+label+'</text>';
+  s+='</svg>';
+  document.getElementById('mainChart').innerHTML=s;
+  /* 悬停（边缘点防出屏） */
+  const tip=document.getElementById('tip'),card=document.getElementById('chartCard');
+  tip.style.display='none';tip.style.transform='none';
+  document.querySelectorAll('#mainChart [data-i]').forEach(el=>{
+    function show(){
+      const i=+el.dataset.i,m=chartPts[i].m;
+      const pt=el.getBoundingClientRect(),b=card.getBoundingClientRect();
+      tip.innerHTML=m.m+' 月　净销售额 <b>'+fmt(m.net)+'</b> 元<br>订单 <b>'+fmt(m.orders)+'</b> 单 · 退款率 <b>'+pct(m.rr)+'</b>';
+      tip.style.display='block';
+      const cx=pt.left+pt.width/2-b.left,cy=pt.top+pt.height/2-b.top;
+      const t=cy>tip.offsetHeight+60?cy-tip.offsetHeight-15:cy+15;
+      tip.style.left=Math.min(card.clientWidth-tip.offsetWidth-8,Math.max(8,cx-tip.offsetWidth/2))+'px';
+      tip.style.top=Math.min(card.clientHeight-tip.offsetHeight-8,Math.max(8,t))+'px';
+    }
+    function hide(){tip.style.display='none'}
+    el.addEventListener('mouseenter',show);el.addEventListener('mouseleave',hide);
+    el.addEventListener('click',show);el.addEventListener('focus',show);el.addEventListener('blur',hide);
+    el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if([' ','Enter'].includes(e.key)){e.preventDefault();show()}});
+  });
+}
+/* 环形图 */
+function renderDonut(d){
+  const size=120,r=47,cx=60,cy=60,sw=14,gap=0.012;
+  const C=2*Math.PI*r;
+  let acc=0,segs='';
+  d.channels.forEach(c=>{
+    const share=c.net/d.total.net;
+    const len=(share-gap)*C;
+    segs+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+CH_COLOR[c.ch]+
+      '" stroke-width="'+sw+'" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+
+      '" stroke-dashoffset="'+(-acc*C).toFixed(2)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';
+    acc+=share;
+  });
+  const ring='<svg class="donut-ring" viewBox="0 0 '+size+' '+size+'">'+segs+
+    '<g class="donut-center"><text class="v" x="60" y="58">'+(d.total.net/10000).toFixed(1)+'万</text>'+
+    '<text class="t" x="60" y="72">净销售额</text></g></svg>';
+  const legend=d.channels.map(c=>
+    '<div class="lg-row"><span class="lg-dot" style="background:'+CH_COLOR[c.ch]+'"></span>'+
+    '<span class="lg-name">'+c.ch+'</span>'+
+    '<span class="lg-val">'+fmt(c.net)+'</span>'+
+    '<span class="lg-pct">'+pct(c.net/d.total.net)+'</span></div>').join('');
+  document.getElementById('donutBody').innerHTML=ring+'<div class="donut-legend">'+legend+'</div>';
+}
+
+/* ============ 退款率横条 ============ */
+function renderBars(d){
+  const hot=d.channels.reduce((a,b)=>b.rr>a.rr?b:a);
+  const cls={'自营商城':'c1','平台旗舰店':'c2','内容电商':'c2'};
+  document.getElementById('barList').innerHTML=d.channels.map(c=>{
+    const w=c.rr/0.15*100;
+    const isHot=c.ch===hot.ch;
+    const pos=w>=80?'right:calc('+(100-w).toFixed(2)+'% + 6px);color:#532300;':'left:calc('+w.toFixed(2)+'% + 7px)';
+    return '<div class="bar-row"><span class="bar-name">'+c.ch+'</span>'+
+      '<div class="bar-track"><div class="bar-fill '+(isHot?'hot':cls[c.ch])+'" style="width:'+w.toFixed(2)+'%"></div>'+
+      '<span class="bar-val" style="'+pos+'">'+pct(c.rr)+'</span></div></div>';
+  }).join('');
+}
+
+/* ============ 底部诊断（证据驱动，无外推） ============ */
+const ICONS={
+  peak:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12.5L6 8.2L9 10.8L14 4.5" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 4.5H14V8" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ch:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="#0284C7" stroke-width="1.5"/><path d="M8 1.8V8L12.6 10.6" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  rf:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12.8 8A4.8 4.8 0 1 1 11 3.9" stroke="#EA6A18" stroke-width="1.5" stroke-linecap="round"/><path d="M11 1.6V4.4H13.8" stroke="#EA6A18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function renderDiag(d){
+  const topCh=d.channels.reduce((a,b)=>b.net>a.net?b:a);
+  const hotRR=d.channels.reduce((a,b)=>b.rr>a.rr?b:a);
+  const phase=state.range==='year'?'全年':'本季';
+  const topShare=pct(topCh.net/d.total.net),leadShare=pct(topCh.orders/d.total.orders),diff=((hotRR.rr-d.total.rr)*100).toFixed(2);
+  const concl1='<strong>'+d.peak.m+' 月</strong>净销售额占'+phase+'的 <strong>'+pct(d.peak.net/d.total.net)+'</strong>';
+  const act1='按峰值月的 '+fmt(d.peak.orders)+' 单核对库存与发货能力。';
+  const concl2='<strong>'+topCh.ch+'</strong>贡献 <strong>'+topShare+'</strong> 的净销售额';
+  const act2='订单占 '+leadShare+'，客单价 '+topCh.aov.toFixed(2)+' 元。可按渠道对比畅销组合。';
+  const concl3='<strong>'+hotRR.ch+'</strong>退款率高出整体 <strong>'+diff+'</strong> 个百分点';
+  const act3='按商品和原因归类退款单，先查退款集中的款式。';
+  const cards=[
+    {ic:ICONS.peak,cls:'blue',t:'峰值备货',concl:concl1,act:act1},
+    {ic:ICONS.ch,cls:'sky',t:'渠道贡献',concl:concl2,act:act2},
+    {ic:ICONS.rf,cls:'coral',t:'退款回查',concl:concl3,act:act3}
+  ];
+  document.getElementById('diagGrid').innerHTML=cards.map(c=>
+    '<div class="card diag"><div class="diag-top"><span class="diag-ic '+c.cls+'">'+c.ic+
+    '</span><span class="diag-title">'+c.t+'</span></div>'+
+    '<div class="diag-concl">'+c.concl+'</div><div class="diag-act">'+c.act+'</div></div>').join('');
+}
+
+/* ============ 总渲染与交互 ============ */
+function render(){
+  const d=compute();
+  document.getElementById('periodText').textContent=state.range==='year'?'全年':'第'+state.range+'季度';
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===String(state.range))));
+  renderKPI(d);renderMain(d);renderDonut(d);renderBars(d);renderDiag(d);
+}
+document.getElementById('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  state.range=b.dataset.r==='year'?'year':+b.dataset.r;
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('active',x===b));
+  render();
+});
+/* 口径面板点开/收起 */
+const caliber=document.getElementById('caliber');
+const calBtn=caliber.querySelector('.cal-toggle');
+function toggleHelp(on){caliber.classList.toggle('open',on);calBtn.setAttribute('aria-expanded',String(on))}
+calBtn.addEventListener('click',()=>toggleHelp(!caliber.classList.contains('open')));
+caliber.querySelector('.close').addEventListener('click',()=>{toggleHelp(false);calBtn.focus()});
+document.addEventListener('click',e=>{if(!caliber.contains(e.target))toggleHelp(false);if(!e.target.closest('[data-i]'))document.getElementById('tip').style.display='none';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&caliber.classList.contains('open')){toggleHelp(false);calBtn.focus()}});
+let raf;
+window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>renderMain(compute()))});
+render();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
